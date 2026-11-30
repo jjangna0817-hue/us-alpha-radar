@@ -1,0 +1,11 @@
+[Unit]
+Description=Check GitHub main for US Alpha Radar updates every 2 minutes
+
+[Timer]
+OnBootSec=75s
+OnUnitActiveSec=2min
+Unit=us-alpha-updater.service
+Persistent=true
+
+[Install]
+WantedBy=timers.target

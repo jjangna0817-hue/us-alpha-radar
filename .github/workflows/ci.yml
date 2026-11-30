@@ -1,0 +1,29 @@
+name: CI Unit Tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Syntax check, bash lint & clean-env unit tests (zero network, zero secrets)
+        run: |
+          python3 -m py_compile us_market_calendar.py us_sec_rss.py us_paper_trader.py us_radar.py us_report_sync.py us_dashboard.py us_tunnel_manager.py
+          bash -n deploy/ubuntu/install.sh deploy/ubuntu/update.sh
+          PY_BIN="$(command -v python3)"
+          PY_DIR="$(dirname "$PY_BIN")"
+          env -i PATH="${PY_DIR}:/usr/bin:/bin" HOME="$HOME" "$PY_BIN" -m unittest discover -s tests -v
