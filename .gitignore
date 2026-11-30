@@ -1,0 +1,13 @@
+# Secrets & local runtime state
+.env
+.env.*
+!.env.example
+data/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.tmp
+*.log
+*.session
+.DS_Store
